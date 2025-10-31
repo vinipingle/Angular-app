@@ -1,0 +1,100 @@
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container-fluid">
+
+    <!-- Hamburger for mobile (triggers sidebar) -->
+    <button class="btn-hamburger d-lg-none" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Brand -->
+    <a class="navbar-brand" routerLink="/home">
+      <i class="bi bi-shop"></i> Bajaj Store
+    </a>
+
+    <!-- Desktop Search -->
+    <div class="search-box d-none d-lg-flex mx-4">
+      <input type="search" placeholder="Search products..." class="form-control" />
+      <button class="btn-search"><i class="bi bi-search"></i></button>
+    </div>
+
+    <!-- Toggler (desktop collapse) -->
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()" 
+            [attr.aria-expanded]="isMenuOpen" aria-controls="navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Menu -->
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-house"></i> Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-grid"></i> Products
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/categories" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-tags"></i> Categories
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link position-relative" routerLink="/cart" routerLinkActive="active" (click)="closeMenu()">
+        <i class="bi bi-cart"></i> Cart ({{ cartCount }})
+
+            <!-- <span class="badge-cart">0</span> -->
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">
+            <i class="bi bi-bag"></i> Orders
+          </a>
+        </li>
+
+        <!-- Account Dropdown -->
+ <li class="nav-item dropdown" [class.show]="isAccountDropdownOpen">
+  <a class="nav-link dropdown-toggle d-flex align-items-center"
+     href="javascript:void(0)"
+     (click)="toggleAccountDropdown($event)">
+    <i class="bi bi-person-circle"></i> Account
+  </a>
+
+  <ul class="dropdown-menu dropdown-menu-end shadow-lg" [class.show]="isAccountDropdownOpen">
+    <li><a class="dropdown-item" routerLink="/login" (click)="closeDropdown()">Login</a></li>
+    <li><a class="dropdown-item" routerLink="/register" (click)="closeDropdown()">Register</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-danger" (click)="logout()">Logout</a></li>
+  </ul>
+</li>
+
+
+
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Sidebar (same as in home.html) -->
+<div class="sidebar-overlay" [class.active]="isSidebarOpen" (click)="closeSidebar()"></div>
+<div class="mobile-sidebar" [class.open]="isSidebarOpen">
+  <div class="sidebar-header">
+    <h5>Menu</h5>
+  
+  </div>
+  <ul class="sidebar-menu">
+    <li><a routerLink="/home" (click)="closeSidebar()"><i class="bi bi-house"></i> Home</a></li>
+    <li><a routerLink="/products" (click)="closeSidebar()"><i class="bi bi-grid"></i> Products</a></li>
+    <li><a routerLink="/categories" (click)="closeSidebar()"><i class="bi bi-tags"></i> Categories</a></li>
+    <li><a routerLink="/cart" (click)="closeSidebar()"><i class="bi bi-cart3"></i> Cart</a></li>
+    <li><a routerLink="/orders" (click)="closeSidebar()"><i class="bi bi-bag"></i> Orders</a></li>
+    <li><hr></li>
+    <li><a routerLink="/login" (click)="closeSidebar()"><i class="bi bi-box-arrow-in-right"></i> Login</a></li>
+    <li><a routerLink="/register" (click)="closeSidebar()"><i class="bi bi-person-plus"></i> Register</a></li>
+    <li><a routerLink="/admin" (click)="closeSidebar()"><i class="bi bi-shield-check"></i> Admin</a></li>
+  </ul>
+</div>  

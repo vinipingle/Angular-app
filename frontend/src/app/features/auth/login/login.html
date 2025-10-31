@@ -1,0 +1,79 @@
+<!-- src/app/features/auth/login/login.html -->
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 380px">
+    <div class="text-center mb-3">
+      <h4 class="fw-bold text-primary mb-2">Bajaj eCommerce Authentication</h4>
+      <p class="text-muted">Login to your account</p>
+    </div>
+
+    @if (authErrorMessage) {
+      <div class="alert alert-danger">{{ authErrorMessage }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email address</label>
+        <input
+          type="email"
+          id="email"
+          class="form-control"
+          placeholder="Enter your email"
+          formControlName="email"
+        />
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          @if (loginForm.get('email')?.errors?.['required']) {
+            <div class="alert alert-danger">Email is required!</div>
+          }
+          @if (loginForm.get('email')?.errors?.['email']) {
+            <div class="alert alert-danger">Please enter a valid email!</div>
+          }
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="form-control"
+          placeholder="Enter your password"
+          formControlName="password"
+        />
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          @if (loginForm.get('password')?.errors?.['required']) {
+            <div class="alert alert-danger">Password is required!</div>
+          }
+          @if (loginForm.get('password')?.errors?.['minlength']) {
+            <div class="alert alert-danger">Password must be at least 6 characters!</div>
+          }
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <div class="d-grid mt-4">
+        <button
+          type="submit"
+          class="btn btn-primary btn-lg rounded-pill"
+          [disabled]="loginForm.invalid || isSubmitting">
+          @if (isSubmitting) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+          }
+          Login
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">Forgot password?</small>
+      </div>
+
+      <div class="text-center mt-3">
+        <p class="mb-0">
+          Don't have an account?
+          <a routerLink="/register" class="text-primary">Register here</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

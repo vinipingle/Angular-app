@@ -1,0 +1,48 @@
+<bajaj-nav-bar></bajaj-nav-bar>
+
+<div class="container py-5">
+  <h2 class="mb-4">My Orders</h2>
+  
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  } @else if (orders.length === 0) {
+    <div class="text-center py-5">
+      <i class="bi bi-bag-x" style="font-size: 5rem; color: #ccc;"></i>
+      <h4 class="mt-3">No orders yet</h4>
+      <p class="text-muted">You haven't placed any orders</p>
+      <a routerLink="/products" class="btn btn-primary mt-3">Start Shopping</a>
+    </div>
+  } @else {
+    <div class="card">
+      <div class="card-body">
+        @for (order of orders; track order._id) {
+          <div class="order-item mb-3 pb-3 border-bottom">
+            <div class="row align-items-center">
+              <div class="col-md-2">
+                <strong>Order #{{ order.orderNumber }}</strong>
+                <p class="text-muted mb-0">{{ order.createdAt | date }}</p>
+              </div>
+              <div class="col-md-5">
+                <h6>Items: {{ order.items.length }}</h6>
+                <p class="text-muted mb-0">{{ order.totalAmount | currency }}</p>
+              </div>
+              <div class="col-md-3">
+                <span [class]="getStatusClass(order.status)">{{ order.status }}</span>
+              </div>
+              <div class="col-md-2 text-end">
+                <a [routerLink]="['/order', order._id]" class="btn btn-outline-primary btn-sm">View Details</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<bajaj-footer></bajaj-footer>
+
